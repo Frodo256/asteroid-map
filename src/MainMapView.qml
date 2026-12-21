@@ -83,6 +83,8 @@ Item {
             id: pinch
             target: null
             onActiveChanged: if (active) {
+                // A manual gesture takes control of the viewport.
+                app.followPosition = false
                 mapView.startCentroid = mapView.toCoordinate(pinch.centroid.position, false)
             }
             onScaleChanged: (delta) => {
@@ -103,12 +105,16 @@ Item {
         DragHandler {
             id: drag
             target: null
-            onTranslationChanged: (delta) => mapView.pan(-delta.x, -delta.y)
+            onTranslationChanged: (delta) => {
+                app.followPosition = false
+                mapView.pan(-delta.x, -delta.y)
+            }
         }
         Connections {
-            target: positionProvider
+            target: gps
             function onPositionChanged() {
-                mapView.center = positionProvider.position.coordinate
+                if (app.followPosition && gps.hasFix)
+                    mapView.center = QtPositioning.coordinate(gps.latitude, gps.longitude)
             }
         }
         Connections {

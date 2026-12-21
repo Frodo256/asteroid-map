@@ -15,9 +15,27 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
+#include <QGuiApplication>
+#include <QQuickView>
+#include <QScopedPointer>
+#include <QScreen>
+#include <QtQml>
+
 #include <asteroidapp.h>
+
+#include "gpsmanager.h"
 
 int main(int argc, char *argv[])
 {
-    return AsteroidApp::main(argc, argv);
+    QScopedPointer<QGuiApplication> app(AsteroidApp::application(argc, argv));
+
+    qmlRegisterType<GpsManager>("org.asteroid.gps", 1, 0, "GpsManager");
+
+    QScopedPointer<QQuickView> view(AsteroidApp::createView());
+
+    view->setSource(QUrl("qrc:/main.qml"));
+    view->resize(app->primaryScreen()->size());
+    view->show();
+
+    return app->exec();
 }

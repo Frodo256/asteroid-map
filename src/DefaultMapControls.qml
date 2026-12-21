@@ -70,7 +70,7 @@ Item {
         width: height
         iconColor: colors.primary
         z: 2
-        onClicked: positionProvider.update()
+        onClicked: app.locate()
     }
     IconButton {
         iconName: "ios-menu-outline"

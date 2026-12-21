@@ -37,7 +37,7 @@ Item {
                 root.selectedIcon = currWaypointData[0]
                 root.selectedColor = currWaypointData[2]
                 textBox.text = currWaypointData[3]
-                dateLabel.text = Qt.formatDateTime(currWaypointData[4])
+                dateLabel.text = Qt.formatDateTime(new Date(currWaypointData[4]))
             } else {
                 editIndex = waypointArray.length
                 selectedColor = colors.secondary
@@ -49,7 +49,7 @@ Item {
     }
     property string selectedIcon: "ios-locate-outline"
     property string selectedColor
-    property variant coord
+    property var coord
     property bool editMode: false
     property int editIndex
     Flickable {

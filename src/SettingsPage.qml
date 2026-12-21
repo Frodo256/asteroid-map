@@ -41,9 +41,16 @@ Item {
             LabeledSwitch {
                 width: parent.width
                 height: root.width*0.2
-                text: "enable GPS"
+                text: "use GPS (" + gps.backendName + ")"
                 Component.onCompleted: checked = prioritiseGPS.value
                 onCheckedChanged: prioritiseGPS.value = checked
+            }
+            Label {
+                width: parent.width
+                height: root.width*0.1
+                text: gps.status
+                font.pixelSize: root.width*0.045
+                color: colors.textUnselected
             }
             Item { width: parent.width ; height: root.width*0.2 }
             Column {

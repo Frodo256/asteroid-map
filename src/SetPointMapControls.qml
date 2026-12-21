@@ -73,6 +73,7 @@ Item {
         width: height
         iconColor: colors.primary
         z: 2
+        onClicked: app.locate()
     }
     IconButton {
         iconName: "ios-close-circle-outline"
