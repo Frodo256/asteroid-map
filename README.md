@@ -30,39 +30,6 @@ Asteroid map depends on:
   `libqt6location-plugins` (map rendering and coordinates)
 - `qtsensors-qmlplugins` (compass)
 
-Install the Qt Location packages first if
-they are not present yet:
-
-```sh
-opkg update
-opkg install libqt6location-qmlplugins libqt6location-plugins \
-    qtpositioning-qmlplugins qtpositioning-plugins
-```
-
-`gpscore.service` must be enabled and running:
-
-```sh
-systemctl status gpscore --no-pager
-```
-
 ## Build
 
-Use the Qt 6 nightly SDK (the same one used for `gpscore` and `asteroidgps`):
-
-```sh
-source "$HOME/oecore-x86_64-qt6/environment-setup-armv7vehf-neon-oe-linux-gnueabi"
-unset LD_LIBRARY_PATH
-
-cmake -S . -B build-qt6 \
-  -DCMAKE_INSTALL_PREFIX:PATH=/usr \
-  -DCMAKE_PROGRAM_PATH="$SDKTARGETSYSROOT/usr/bin"
-cmake --build build-qt6 --target package
-```
-
-The result is `build-qt6/asteroid-map-2.1.0.ipk`. Install it with:
-
-```sh
-scp build-qt6/asteroid-map-2.1.0.ipk ceres@WATCH_IP:
-ssh -t ceres@WATCH_IP "sudo opkg install --force-reinstall /home/ceres/asteroid-map-2.1.0.ipk"
-```
-
+Cross-build with the Qt 6 nightly SDK, then install the generated .ipk on the watch with opkg.
