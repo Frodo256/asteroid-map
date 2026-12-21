@@ -1,6 +1,6 @@
 # Asteroid Map
-An asteroid map fork I build for personal use that implements the gpscore backend I made since asteroid os's Geoclue Hybris setup is broken on the nightlys. 
-Like all my other asteroid os related projects it is build for and tested on a ticwatch pro 2020. 
+An asteroid map fork I build for personal use that implements a custom gps backend I call "gpscore", I made since asteroid os's Geoclue Hybris setup is broken on the nightlys. 
+Like all my other asteroid os related projects it is build for and tested on a ticwatch pro 2020. It is a hobby project for personal use so its janky and most of the changes in this fork are vibe coded. 
 
 Position data comes from **gpscore**, a root GNSS service that publishes on
 the system D-Bus as `org.asteroidos.GpsCore`. Geoclue Hybris is still suported as a fallback for
